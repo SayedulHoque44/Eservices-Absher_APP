@@ -32,6 +32,8 @@
 /* Vertical pager: each slide is one full screen, swipe up/down to switch. */
 .preview-track {
   height: 100%;
+  /* All touch gestures (swipe, pinch-zoom, pan) are handled in JS. */
+  touch-action: none;
   transition: transform 0.35s cubic-bezier(0.2, 0, 0.2, 1);
 }
 
@@ -58,9 +60,25 @@
 /* Document card: the landscape ID rotated to fill the portrait frame. */
 .doc-card {
   overflow: hidden;
+  /* Forces iOS Safari to clip the zoomed (transformed) layer to the
+     rounded corners too. */
+  isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+  transform-origin: center center;
+  will-change: transform;
+  z-index: 2;
 }
 
-.doc-card > .doc-img {
+/* Inner layer that zooms/pans; the card frame above clips it. */
+.doc-zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.doc-zoom > .doc-img {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -87,19 +105,19 @@
 
 .qr-sidetext {
   writing-mode: vertical-rl;
-  font-size: 13px;
-  font-weight: 500;
-  color: #8a8f92;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8f9497;
   letter-spacing: 0.2px;
 }
 
 .qr-box {
   position: absolute;
   top: 28%;
-  left: 20%;
-  width: 72%;
+  left: 19%;
+  width: 76%;
   aspect-ratio: 1;
-  padding: 18px;
+  padding: 11px;
   border: 1px solid #e9ebed;
   border-radius: 16px;
   box-sizing: border-box;
@@ -111,23 +129,27 @@
   display: block;
 }
 
-/* White square shrink-wraps the logo + padding, so the logo can never
-   extend past the white box. */
+/* White square in the centre (about a quarter of the QR), with the logo
+   rotated 90° to match the rotated card. */
 .qr-logo {
   position: absolute;
   top: 50%;
   left: 50%;
+  width: 23%;
+  aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  padding: 7px;
+  display: grid;
+  place-items: center;
   background: #fff;
-  border-radius: 8px;
   line-height: 0;
 }
 
 .qr-logo > img {
   display: block;
-  height: 28px;
-  width: auto;
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  transform: rotate(90deg);
 }
 
 /* Timer rotated to read vertically, matching the label text above it. */

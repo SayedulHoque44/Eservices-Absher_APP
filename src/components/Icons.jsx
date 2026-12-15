@@ -1,5 +1,16 @@
 import weaponImgUrl from '../assets/weapon-icon.png'
 import passportImgUrl from '../assets/passport.png'
+import fingerprintImgUrl from '../assets/fingerprint-icon.png'
+import mapImgUrl from '../assets/map-icon.png'
+import carReportImgUrl from '../assets/car-report-icon.png'
+import photoIdImgUrl from '../assets/photo-id-icon.png'
+import carImgUrl from '../assets/car-icon.png'
+
+// Icon drawn from a square image (green on transparent).
+const imgIcon = (src) =>
+  function ImgIcon({ size = 24, className }) {
+    return <img src={src} alt="" className={className} style={{ width: size, height: size, objectFit: 'contain' }} />
+  }
 
 // Faint outlined logo strokes used as the header background pattern.
 export function LogoPattern({ className }) {
@@ -54,29 +65,9 @@ export const PersonIcon = (p) => (
   </Line>
 )
 
-export const MapIcon = (p) => (
-  <Line {...p}>
-    <path d="M9 6.5 3.6 4.3A.4.4 0 0 0 3 4.7v14.1l6 2.7 6-2.7 5.4 2.2a.4.4 0 0 0 .6-.4V6.5L15 3.8l-2 .9" />
-    <path d="M9 13.5v8" />
-    <path d="M15 3.8v15" />
-    <path d="M12 6.2c0 2.3-2.4 4.7-3.4 5.6a.6.6 0 0 1-.8 0C6.8 10.9 4.4 8.5 4.4 6.2a3.8 3.8 0 0 1 7.6 0z" />
-    <circle cx="8.2" cy="6.2" r="1.3" />
-  </Line>
-)
+export const MapIcon = imgIcon(mapImgUrl)
 
-export const FingerprintIcon = (p) => (
-  <Line {...p}>
-    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
-    <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
-    <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
-    <path d="M2 12a10 10 0 0 1 18-6" />
-    <path d="M2 16h.01" />
-    <path d="M21.8 16c.2-2 .131-5.354 0-6" />
-    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
-    <path d="M8.65 22c.21-.66.45-1.32.57-2" />
-    <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
-  </Line>
-)
+export const FingerprintIcon = imgIcon(fingerprintImgUrl)
 
 export const QrIcon = (p) => (
   <Line {...p}>
@@ -133,33 +124,11 @@ export const SearchIcon = (p) => (
   </Line>
 )
 
-export const CarIcon = (p) => (
-  <Line {...p}>
-    <path d="M5 11l1.6-5.2A2 2 0 0 1 8.5 4.4h7a2 2 0 0 1 1.9 1.4L19 11" />
-    <rect x="3" y="11" width="18" height="7" rx="2" />
-    <circle cx="7.5" cy="14.5" r="1.1" fill="currentColor" stroke="none" />
-    <circle cx="16.5" cy="14.5" r="1.1" fill="currentColor" stroke="none" />
-  </Line>
-)
+export const CarIcon = imgIcon(carImgUrl)
 
-export const CarReportIcon = (p) => (
-  <Line {...p}>
-    <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
-    <path d="M6 12l.8-2.4A1.4 1.4 0 0 1 8.1 8.7h7.8a1.4 1.4 0 0 1 1.3.9l.8 2.4" />
-    <path d="M5.5 12h13v3a.8.8 0 0 1-.8.8H17" />
-    <circle cx="8" cy="15" r="0.9" fill="currentColor" stroke="none" />
-    <circle cx="16" cy="15" r="0.9" fill="currentColor" stroke="none" />
-  </Line>
-)
+export const CarReportIcon = imgIcon(carReportImgUrl)
 
-export const PhotoIdIcon = (p) => (
-  <Line {...p}>
-    <rect x="2.5" y="4.5" width="14" height="15" rx="2.2" />
-    <rect x="7.5" y="7.5" width="14" height="12" rx="2.2" fill="var(--service-bg, #fff)" />
-    <circle cx="14.5" cy="11.5" r="2" />
-    <path d="M10.8 17.5a3.7 3.7 0 0 1 7.4 0" />
-  </Line>
-)
+export const PhotoIdIcon = imgIcon(photoIdImgUrl)
 
 export const WeaponIcon = ({ size = 24, className }) => (
   <img src={weaponImgUrl} alt="" className={className} style={{ height: size, width: 'auto' }} />

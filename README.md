@@ -22,5 +22,7 @@ If you are developing a production application, we recommend using TypeScript wi
 - if server response with error with that api it should logout and redirect to login page 
 
 ## To see changes in emulator
-- npm run dev
-- adb install -r android\app\build\outputs\apk\debug\app-debug.apk
+- `npm run dev` to run the web with vite to see in browser
+
+- `npm run apk` to run the app in emulator
+- `adb install -r android\app\build\outputs\apk\debug\app-debug.apk`

@@ -27,18 +27,33 @@ import {
 } from './components/ProfilePages.jsx'
 import { resolvePhoto, resolveCard } from './userData.js'
 
-// Logged-in session kept in localStorage so the user stays signed in until they
-// explicitly log out (persists across app restarts).
-const SESSION_KEY = 'absar_session'
-const loadSession = () => {
+// The logged-in session lives only in memory, so closing the app logs the user
+// out and they must log in again next time. Clear any session saved by older
+// versions of the app, which kept it in localStorage.
+try {
+  localStorage.removeItem('absar_session')
+} catch {
+  /* ignore */
+}
+
+// Only the last-used ID number is saved on the device (never the password),
+// so the login page can pre-fill it after a logout or an app restart.
+const LAST_ID_KEY = 'absar_last_id'
+const loadLastId = () => {
   try {
-    const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')
-    if (s && s.loggedIn && s.user) return s
+    return localStorage.getItem(LAST_ID_KEY) || ''
+  } catch {
+    return ''
+  }
+}
+const saveLastId = (id) => {
+  try {
+    localStorage.setItem(LAST_ID_KEY, id)
   } catch {
     /* ignore */
   }
-  return null
 }
+
 // Empty-state sections (Visa / Driving License / Labor / Travel) the API does
 // not carry — these are genuine "you have none" states, not placeholder data.
 const EMPTY_SECTIONS = {
@@ -66,10 +81,10 @@ export default function App() {
   const [nafathOpen, setNafathOpen] = useState(false)
   const [otpOpen, setOtpOpen] = useState(false)
   const [loginKey, setLoginKey] = useState(0)
-  // Restore a saved session on first render so a returning user lands logged in.
-  const saved = loadSession()
-  const [loggedIn, setLoggedIn] = useState(!!saved)
-  const [user, setUser] = useState(saved ? saved.user : null)
+  // ID typed at the last login, pre-filled on the login page.
+  const [lastUsername, setLastUsername] = useState(loadLastId)
+  const [loggedIn, setLoggedIn] = useState(false)
+  const [user, setUser] = useState(null)
   const [previewOpen, setPreviewOpen] = useState(false)
   const [logoutConfirm, setLogoutConfirm] = useState(false)
   const [assistantOpen, setAssistantOpen] = useState(false)
@@ -105,16 +120,11 @@ export default function App() {
   const userPhoto = resolvePhoto(user?.photo)
   const docCard = resolveCard(user?.absher_card)
 
-  // Called after the OTP is verified: mark logged in and persist the session.
+  // Called after the OTP is verified: mark logged in (in memory only).
   const completeLogin = () => {
     setOtpOpen(false)
     setLoginOpen(false)
     setLoggedIn(true)
-    try {
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ loggedIn: true, user }))
-    } catch {
-      /* ignore */
-    }
   }
 
   const logout = () => {
@@ -124,11 +134,6 @@ export default function App() {
     setTab('home')
     setLoggedIn(false)
     setUser(null)
-    try {
-      localStorage.removeItem(SESSION_KEY)
-    } catch {
-      /* ignore */
-    }
     setLoginKey((k) => k + 1)
     setLoginOpen(true)
   }
@@ -184,9 +189,12 @@ export default function App() {
         text={text.loginPage}
         logo={logo}
         badge={badge}
+        initialUsername={lastUsername}
         onBack={() => setLoginOpen(false)}
-        onSuccess={(u) => {
+        onSuccess={(u, username) => {
           setUser(u)
+          setLastUsername(username)
+          saveLastId(username)
           setOtpOpen(true)
         }}
       />

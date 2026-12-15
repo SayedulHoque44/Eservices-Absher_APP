@@ -46,9 +46,9 @@
   color: #3a3a3a;
 }
 
+/* Profile-style header: tinted background, bold title next to the back arrow. */
 .subpage-header.is-center {
   background: var(--header-bg);
-  justify-content: center;
 }
 
 .subpage-header.is-center h1 {
@@ -59,11 +59,6 @@
 .subpage-back {
   color: var(--primary);
   padding: 4px;
-}
-
-.subpage-header.is-center .subpage-back {
-  position: absolute;
-  left: 14px;
 }
 
 /* ---------- Detail card ---------- */

@@ -6,8 +6,9 @@ import { login } from '../api.js'
 // Login screen. Submits the ID + PIN to the server; on success it hands the
 // returned user up via onSuccess (which then opens OTP verification). Server
 // error messages (wrong ID/PIN, etc.) are shown inline.
-export default function LoginPage({ open, text, logo, badge, onBack, onSuccess }) {
-  const [username, setUsername] = useState('')
+// `initialUsername` pre-fills the ID from the last successful login.
+export default function LoginPage({ open, text, logo, badge, initialUsername = '', onBack, onSuccess }) {
+  const [username, setUsername] = useState(initialUsername)
   const [password, setPassword] = useState('')
   const [keep, setKeep] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -21,7 +22,7 @@ export default function LoginPage({ open, text, logo, badge, onBack, onSuccess }
     setLoading(true)
     try {
       const user = await login(username.trim(), password.trim())
-      onSuccess(user)
+      onSuccess(user, username.trim())
     } catch (e) {
       setError(e.message || 'Login failed. Please try again.')
     } finally {
