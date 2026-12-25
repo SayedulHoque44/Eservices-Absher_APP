@@ -14,6 +14,7 @@ import OtpPage from './components/OtpPage.jsx'
 import HomeLoggedIn from './components/HomeLoggedIn.jsx'
 import DigitalDocuments from './components/DigitalDocuments.jsx'
 import CardPreview from './components/CardPreview.jsx'
+import PhotoPreview from './components/PhotoPreview.jsx'
 import ConfirmDialog from './components/ConfirmDialog.jsx'
 import ChatAssistant from './components/ChatAssistant.jsx'
 import SearchPage from './components/SearchPage.jsx'
@@ -86,6 +87,7 @@ export default function App() {
   const [loggedIn, setLoggedIn] = useState(false)
   const [user, setUser] = useState(null)
   const [previewOpen, setPreviewOpen] = useState(false)
+  const [photoPreviewOpen, setPhotoPreviewOpen] = useState(false)
   const [logoutConfirm, setLogoutConfirm] = useState(false)
   const [assistantOpen, setAssistantOpen] = useState(false)
   // Navigation stack of page ids over the dashboard, e.g. ['profile', 'passport'].
@@ -130,6 +132,7 @@ export default function App() {
   const logout = () => {
     setLogoutConfirm(false)
     setAccountOpen(false)
+    setPhotoPreviewOpen(false)
     setStack([])
     setTab('home')
     setLoggedIn(false)
@@ -145,6 +148,7 @@ export default function App() {
     accountOpen,
     loginOpen,
     previewOpen,
+    photoPreviewOpen,
     logoutConfirm,
     assistantOpen,
     otpOpen,
@@ -158,6 +162,7 @@ export default function App() {
       const s = stateRef.current
       if (s.logoutConfirm) setLogoutConfirm(false)
       else if (s.previewOpen) setPreviewOpen(false)
+      else if (s.photoPreviewOpen) setPhotoPreviewOpen(false)
       else if (s.assistantOpen) setAssistantOpen(false)
       else if (s.otpOpen) setOtpOpen(false)
       else if (s.nafathOpen) setNafathOpen(false)
@@ -290,6 +295,7 @@ export default function App() {
             navLabels={text.home.nav}
             onBack={back}
             go={go}
+            onPreviewPhoto={() => setPhotoPreviewOpen(true)}
           />
           <PersonalDetailsPage
             {...pageProps('personal')}
@@ -348,6 +354,12 @@ export default function App() {
             onLogout={() => setLogoutConfirm(true)}
           />
           <CardPreview open={previewOpen} card={docCard} onClose={() => setPreviewOpen(false)} />
+          <PhotoPreview
+            open={photoPreviewOpen}
+            photo={userPhoto}
+            title={text.profile.previewPhoto}
+            onClose={() => setPhotoPreviewOpen(false)}
+          />
 
           <ChatAssistant
             open={assistantOpen}

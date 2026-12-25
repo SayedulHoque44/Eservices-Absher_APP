@@ -36,7 +36,7 @@ const HAJJ_SECTION = {
 }
 
 /* ---------------- My Profile ---------------- */
-export function ProfilePage({ open, zIndex, labels, user, photo, navLabels, onBack, go }) {
+export function ProfilePage({ open, zIndex, labels, user, photo, navLabels, onBack, go, onPreviewPhoto }) {
   const toast = useCopyToast()
   return (
     <SubPage
@@ -48,7 +48,9 @@ export function ProfilePage({ open, zIndex, labels, user, photo, navLabels, onBa
       navLabels={navLabels}
     >
       <div className="profile-body">
-        <img src={photo} alt="" className="profile-photo" />
+        <button type="button" className="profile-photo-btn" onClick={onPreviewPhoto} aria-label={labels.previewPhoto}>
+          <img src={photo} alt="" className="profile-photo" />
+        </button>
         <div className="profile-card">
           <strong className="profile-name">{user.name}</strong>
           <button type="button" className="profile-id" onClick={() => toast.show(user.id)}>

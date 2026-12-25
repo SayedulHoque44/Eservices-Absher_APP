@@ -53,7 +53,9 @@
   max-width: 320px;
   aspect-ratio: 326 / 525;
   background: #fff;
-  border-radius: 30px;
+  /* Corner roundness of the preview cards: bigger = rounder corners,
+     smaller = squarer (0 = sharp). */
+  border-radius: 16px;
   box-shadow: 0 14px 44px rgba(0, 0, 0, 0.45);
 }
 

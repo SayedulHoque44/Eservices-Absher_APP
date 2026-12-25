@@ -175,6 +175,7 @@
     },
     "profile": {
       "title": "My Profile",
+      "previewPhoto": "Preview Photo",
       "personalDetails": "My Personal Details",
       "passport": "My Passport",
       "residentId": "My Resident ID",
