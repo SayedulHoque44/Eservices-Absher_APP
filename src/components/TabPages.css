@@ -80,6 +80,8 @@
 
 .svc-icon {
   flex: none;
+  /* Keep image icons at their natural width (don't stretch across the card). */
+  align-self: flex-start;
   color: var(--service-icon);
 }
 
